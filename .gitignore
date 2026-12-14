@@ -1,0 +1,15 @@
+# Terraform state and working files
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+
+# Local credentials / keys
+*.pem
+*.key
+.env

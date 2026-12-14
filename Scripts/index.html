@@ -1,0 +1,37 @@
+#!/bin/bash
+dnf update -y
+dnf install -y nginx
+systemctl start nginx
+systemctl enable nginx
+cat << 'EOF' > /usr/share/nginx/html/index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudCart | Enterprise E-Commerce Store</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #222; }
+    header { background: #232f3e; color: #fff; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 24px; color: #ff9900; }
+    .banner { background: linear-gradient(135deg, #232f3e, #37475a); color: white; text-align: center; padding: 45px 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 1000px; margin: 35px auto; padding: 0 20px; }
+    .card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; }
+    .price { font-size: 20px; font-weight: bold; color: #b12704; margin: 10px 0; }
+    button { background: #ff9900; border: none; padding: 10px 18px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+    button:hover { background: #e68a00; }
+    footer { text-align: center; padding: 20px; color: #666; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header><h1>CloudCart</h1><span>AWS High-Availability Storefront</span></header>
+  <div class="banner"><h2>Welcome to CloudCart</h2><p>Deployed on AWS EC2 + Nginx | Auto-Scaled & Load Balanced Infrastructure</p></div>
+  <div class="grid">
+    <div class="card"><h3>Pro Ultrabook 15"</h3><p>16GB RAM, 512GB NVMe SSD</p><div class="price">₹64,999</div><button onclick="alert('Added Pro Ultrabook to cart!')">Add to Cart</button></div>
+    <div class="card"><h3>Studio ANC Headphones</h3><p>40-Hour Battery, Spatial Audio</p><div class="price">₹4,499</div><button onclick="alert('Added ANC Headphones to cart!')">Add to Cart</button></div>
+    <div class="card"><h3>Smart Fitness Watch</h3><p>AMOLED Display, GPS & Heart Rate</p><div class="price">₹3,299</div><button onclick="alert('Added Smart Watch to cart!')">Add to Cart</button></div>
+  </div>
+  <footer>Hosted on AWS Cloud (ap-southeast-2) | Architecture by Vinayaka P</footer>
+</body>
+</html>
+EOF
